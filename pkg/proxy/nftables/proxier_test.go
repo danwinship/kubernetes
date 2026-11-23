@@ -152,7 +152,8 @@ func NewFakeProxier(ipFamily v1.IPFamily) (*knftables.Fake, *Proxier) {
 		hairpinConnections:       newNFTElementStorage("set", hairpinConnectionsSet),
 		localhostNodePortRejects: newNFTElementStorage("map", localhostNodePortRejectMap),
 
-		staleChains: make(map[string]time.Time),
+		persistentChains: sets.New[string](),
+		staleChains:      make(map[string]time.Time),
 	}
 	p.initialized.Store(true)
 	p.syncRunner = runner.NewBoundedFrequencyRunner("test-sync-runner", p.syncProxyRules, 0, 30*time.Second, time.Minute)
